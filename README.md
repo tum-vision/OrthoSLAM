@@ -166,6 +166,6 @@ inputs and flags. Fresh scores can vary across runs and environments.
 ## License
 
 The OrthoSLAM source code is released under the [BSD 3-Clause License](LICENSE).
-The [Basalt license and copyright notice](LICENSE-Basalt) apply to the parts
-adapted from [Basalt](https://github.com/VladyslavUsenko/basalt).
+The [license file](LICENSE) includes the original notice for the parts adapted
+from [Basalt](https://github.com/VladyslavUsenko/basalt).
 Dataset and map terms are documented in [data/LICENSES.md](data/LICENSES.md).
