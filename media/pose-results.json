@@ -1,0 +1,825 @@
+{
+  "datasets": [
+    [
+      "UAVScenes",
+      18
+    ],
+    [
+      "MovingDrone",
+      10
+    ],
+    [
+      "MultiFly",
+      8
+    ]
+  ],
+  "rows": [
+    {
+      "name": "Kume et al. (SIFT)",
+      "group": "Without a DSM",
+      "postHoc": true,
+      "inertial": true,
+      "qualification": "Noisy XYZ positions and gravity",
+      "protocol": {
+        "alignment": "Noisy XYZ positions initialize the map transform. Offline bundle adjustment refines poses and landmarks using image observations and orthophoto XY matches. One reference camera height sets the vertical offset.",
+        "setup": "Reimplementation on COLMAP geometry. Gravity rectifies images for SIFT, and noisy XYZ positions center the map crops."
+      },
+      "metrics": [
+        "100.0",
+        "88.6",
+        "80.1",
+        "1.01",
+        "2.71",
+        "0.0",
+        "0.0",
+        "0.0",
+        null,
+        null,
+        "50.0",
+        "24.6",
+        "26.6",
+        "6.60",
+        "18.69"
+      ],
+      "ranks": [
+        1,
+        null,
+        null,
+        3,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "name": "Kume et al. (FlexGlue)",
+      "group": "Without a DSM",
+      "postHoc": true,
+      "inertial": true,
+      "qualification": "Noisy XYZ positions and gravity",
+      "protocol": {
+        "alignment": "Noisy XYZ positions initialize the map transform. Offline bundle adjustment refines poses and landmarks using image observations and orthophoto XY matches. One reference camera height sets the vertical offset.",
+        "setup": "Reimplementation on COLMAP geometry. FlexGlue matches gravity-rectified images to crops covering visible COLMAP landmarks."
+      },
+      "metrics": [
+        "100.0",
+        "93.2",
+        "82.6",
+        "0.88",
+        "2.10",
+        "90.0",
+        "18.2",
+        "22.7",
+        "6.71",
+        "10.95",
+        "100.0",
+        "23.1",
+        "33.4",
+        "3.56",
+        "12.99"
+      ],
+      "ranks": [
+        1,
+        3,
+        1,
+        2,
+        1,
+        2,
+        null,
+        null,
+        null,
+        null,
+        1,
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "name": "COLMAP",
+      "group": "Without a DSM",
+      "postHoc": true,
+      "inertial": false,
+      "qualification": null,
+      "protocol": {
+        "alignment": "RoMa v2 Turbo matches an overhead MVS render to the orthophoto. A post-hoc similarity fits scale, rotation, and XY. One reference camera height sets Z.",
+        "setup": "Structure from motion on 1 Hz images with fixed pinhole intrinsics.",
+        "alignmentByDataset": {
+          "MultiFly": "FlexGlue matches ten registered images to the orthophoto. A post-hoc similarity fits scale, yaw, and XY. Tilt comes from the INS at the first registered frame, and one reference camera height sets Z."
+        }
+      },
+      "metrics": [
+        "100.0",
+        "89.9",
+        "78.6",
+        "1.05",
+        "2.40",
+        "90.0",
+        "53.3",
+        "49.2",
+        "3.77",
+        "5.46",
+        "87.5",
+        "60.2",
+        "52.7",
+        "6.96",
+        "13.36"
+      ],
+      "ranks": [
+        1,
+        null,
+        null,
+        null,
+        null,
+        2,
+        null,
+        null,
+        null,
+        3,
+        2,
+        3,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "name": "COLMAP + Larsson",
+      "group": "Without a DSM",
+      "postHoc": true,
+      "inertial": false,
+      "qualification": null,
+      "protocol": {
+        "alignment": "A post-hoc similarity pairs generalized COLMAP camera rays with orthophoto XY. One reference camera height sets Z.",
+        "setup": "Uses the same 1 Hz COLMAP geometry and map crops guided by its initial alignment."
+      },
+      "metrics": [
+        "100.0",
+        "84.9",
+        "74.6",
+        "1.70",
+        "3.36",
+        "90.0",
+        "48.3",
+        "44.2",
+        "6.03",
+        "8.45",
+        "100.0",
+        "35.4",
+        "36.8",
+        "2.35",
+        "14.43"
+      ],
+      "ranks": [
+        1,
+        null,
+        null,
+        null,
+        null,
+        2,
+        null,
+        null,
+        null,
+        null,
+        1,
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "name": "ORB-SLAM3",
+      "group": "Without a DSM",
+      "postHoc": true,
+      "inertial": true,
+      "qualification": null,
+      "protocol": {
+        "alignment": "The first tracked frame is matched to a prior-guided orthophoto crop. Its map pose sets one rigid transform for the flight, preserving metric scale. A reference camera height sets Z.",
+        "setup": "Native-rate visual-inertial odometry."
+      },
+      "metrics": [
+        "11.1",
+        "0.3",
+        "0.4",
+        "10.97",
+        "32.25",
+        "10.0",
+        "1.1",
+        "2.7",
+        "20.08",
+        "34.08",
+        "0.0",
+        "0.0",
+        "0.0",
+        null,
+        null
+      ],
+      "ranks": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "name": "VGGT-SLAM 2.0",
+      "group": "Without a DSM",
+      "postHoc": true,
+      "inertial": false,
+      "qualification": null,
+      "protocol": {
+        "alignment": "RoMa v2 Turbo matches an overhead render to the orthophoto. A post-hoc similarity fits scale, rotation, and XY. One reference camera height sets Z.",
+        "setup": "Estimated intrinsics, 1 Hz images, and 16-frame submaps. Initial scale comes from height above ground."
+      },
+      "metrics": [
+        "94.4",
+        "3.3",
+        "5.6",
+        "16.08",
+        "34.10",
+        "80.0",
+        "1.6",
+        "2.8",
+        "19.45",
+        "34.74",
+        "75.0",
+        "0.0",
+        "5.9",
+        "11.88",
+        "22.72"
+      ],
+      "ranks": [
+        2,
+        null,
+        null,
+        null,
+        null,
+        3,
+        null,
+        null,
+        null,
+        null,
+        3,
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "name": "VidMap",
+      "group": "Without a DSM",
+      "postHoc": true,
+      "inertial": false,
+      "qualification": "Fixed initial tilt",
+      "protocol": {
+        "alignment": "Keyframe-to-orthophoto matches fit scale, yaw, and XY after reconstruction. The first keyframe's tilt stays fixed, and one reference camera height sets Z.",
+        "setup": "Calibrated, half-resolution video at the native frame rate."
+      },
+      "metrics": [
+        "72.2",
+        "66.5",
+        "62.4",
+        "0.81",
+        "2.32",
+        "100.0",
+        "82.4",
+        "73.7",
+        "1.77",
+        "6.84",
+        "75.0",
+        "67.7",
+        "61.7",
+        "1.11",
+        "2.00"
+      ],
+      "ranks": [
+        3,
+        null,
+        null,
+        1,
+        null,
+        1,
+        3,
+        3,
+        3,
+        null,
+        3,
+        2,
+        3,
+        3,
+        1
+      ]
+    },
+    {
+      "name": "Mao et al.",
+      "group": "Without a DSM",
+      "postHoc": false,
+      "inertial": true,
+      "qualification": "Heading measurements",
+      "protocol": {
+        "alignment": "Heading guides SIFT matching across the orthophoto. Matches shift VIO landmarks in XY, and PnP positions enter the pose graph. One reference camera height sets the vertical offset.",
+        "setup": "Reimplementation using VINS-Mono and heading measurements, with loop closure disabled."
+      },
+      "metrics": [
+        "16.7",
+        "6.3",
+        "11.5",
+        "1.99",
+        "48.52",
+        "0.0",
+        "0.9",
+        "1.4",
+        null,
+        null,
+        "0.0",
+        "2.6",
+        "5.0",
+        null,
+        null
+      ],
+      "ranks": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "name": "OrthoSLAM (causal)",
+      "group": "Without a DSM",
+      "postHoc": false,
+      "inertial": true,
+      "qualification": null,
+      "protocol": {
+        "alignment": "A noisy starting pose guides matching. Map matches georeference poses during optimization, and an initial reference camera height sets the vertical datum.",
+        "setup": "Uses IMU and relative altitude. Landmark heights are estimated from multiple views. Scores the first estimate for each frame."
+      },
+      "metrics": [
+        "100.0",
+        "97.3",
+        "81.1",
+        "1.08",
+        "2.28",
+        "100.0",
+        "97.6",
+        "82.5",
+        "1.31",
+        "2.14",
+        "100.0",
+        "97.3",
+        "78.2",
+        "1.03",
+        "3.28"
+      ],
+      "ranks": [
+        1,
+        2,
+        3,
+        null,
+        3,
+        1,
+        1,
+        2,
+        2,
+        2,
+        1,
+        1,
+        2,
+        1,
+        3
+      ]
+    },
+    {
+      "name": "OrthoSLAM (final)",
+      "group": "Without a DSM",
+      "postHoc": false,
+      "inertial": true,
+      "qualification": null,
+      "protocol": {
+        "alignment": "A noisy starting pose guides matching. Map matches georeference poses during optimization, and an initial reference camera height sets the vertical datum.",
+        "setup": "Uses IMU and relative altitude. Landmark heights are estimated from multiple views. Scores poses after later local-window refinements."
+      },
+      "metrics": [
+        "100.0",
+        "97.6",
+        "81.9",
+        "1.03",
+        "2.15",
+        "100.0",
+        "97.5",
+        "83.6",
+        "1.22",
+        "2.00",
+        "100.0",
+        "97.3",
+        "78.7",
+        "1.06",
+        "3.23"
+      ],
+      "ranks": [
+        1,
+        1,
+        2,
+        null,
+        2,
+        1,
+        2,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        2,
+        2
+      ]
+    },
+    {
+      "name": "COLMAP + GCP",
+      "group": "With a DSM",
+      "postHoc": true,
+      "inertial": false,
+      "qualification": null,
+      "protocol": {
+        "alignment": "DSM heights lift COLMAP's orthophoto matches into 3D. A post-hoc similarity aligns the 3D point pairs.",
+        "setup": "Uses 1 Hz COLMAP geometry and DSM-backed ground control points.",
+        "alignmentByDataset": {
+          "MultiFly": "DSM heights lift COLMAP's orthophoto matches into 3D. A post-hoc similarity aligns the 3D point pairs. One reference camera height sets the scoring offset."
+        }
+      },
+      "metrics": [
+        "100.0",
+        "94.3",
+        "81.4",
+        "0.98",
+        "2.04",
+        "90.0",
+        "88.9",
+        "86.1",
+        "0.22",
+        "0.35",
+        "100.0",
+        "71.6",
+        "62.6",
+        "0.49",
+        "11.42"
+      ],
+      "ranks": [
+        1,
+        null,
+        null,
+        null,
+        3,
+        2,
+        null,
+        null,
+        1,
+        1,
+        1,
+        3,
+        3,
+        1,
+        3
+      ]
+    },
+    {
+      "name": "DROID-SLAM",
+      "group": "With a DSM",
+      "postHoc": true,
+      "inertial": false,
+      "qualification": null,
+      "protocol": {
+        "alignment": "DSM-backed map poses from RoMa v2 Turbo align the completed trajectory in segments. The first anchor sets position and orientation, and the distance between anchors sets scale.",
+        "setup": "The final DROID-SLAM trajectory from native-rate video.",
+        "alignmentByDataset": {
+          "MultiFly": "DSM-backed map poses from RoMa v2 Turbo align the completed trajectory in segments. The first anchor sets position and orientation, and the distance between anchors sets scale. One reference camera height sets the scoring offset."
+        }
+      },
+      "metrics": [
+        "88.9",
+        "81.6",
+        "71.7",
+        "1.09",
+        "6.18",
+        "100.0",
+        "96.9",
+        "86.6",
+        "0.68",
+        "5.42",
+        "12.5",
+        "32.6",
+        "30.7",
+        "0.50",
+        "22.20"
+      ],
+      "ranks": [
+        2,
+        null,
+        null,
+        null,
+        null,
+        1,
+        null,
+        null,
+        null,
+        null,
+        3,
+        null,
+        null,
+        2,
+        null
+      ]
+    },
+    {
+      "name": "DPVO",
+      "group": "With a DSM",
+      "postHoc": true,
+      "inertial": false,
+      "qualification": null,
+      "protocol": {
+        "alignment": "DSM-backed map poses from RoMa v2 Turbo align the completed trajectory in segments. The first anchor sets position and orientation, and the distance between anchors sets scale.",
+        "setup": "The final DPVO visual odometry trajectory from native-rate video.",
+        "alignmentByDataset": {
+          "MultiFly": "DSM-backed map poses from RoMa v2 Turbo align the completed trajectory in segments. The first anchor sets position and orientation, and the distance between anchors sets scale. One reference camera height sets the scoring offset."
+        }
+      },
+      "metrics": [
+        "88.9",
+        "84.1",
+        "73.5",
+        "0.66",
+        "5.15",
+        "100.0",
+        "93.7",
+        "83.1",
+        "0.83",
+        "7.52",
+        "12.5",
+        "33.0",
+        "31.1",
+        "0.52",
+        "27.64"
+      ],
+      "ranks": [
+        2,
+        null,
+        null,
+        3,
+        null,
+        1,
+        null,
+        null,
+        null,
+        null,
+        3,
+        null,
+        null,
+        3,
+        null
+      ]
+    },
+    {
+      "name": "OrthoTrack",
+      "group": "With a DSM",
+      "postHoc": false,
+      "inertial": false,
+      "qualification": null,
+      "protocol": {
+        "alignment": "Starts with global map search by default. PnP estimates poses from DSM-lifted orthophoto matches tracked between keyframes.",
+        "setup": "Uses Base for coarse matching and Precise for fine matching.",
+        "alignmentByDataset": {
+          "MultiFly": "Starts with global map search by default. PnP estimates poses from DSM-lifted orthophoto matches tracked between keyframes. One reference camera height sets the scoring offset.",
+          "UAVScenes": "Starts with global map search by default. PnP estimates poses from DSM-lifted orthophoto matches tracked between keyframes. AMvalley02 and AMvalley03 use a noisy starting-pose prior."
+        }
+      },
+      "metrics": [
+        "100.0",
+        "99.4",
+        "85.5",
+        "0.63",
+        "3.31",
+        "100.0",
+        "99.6",
+        "94.0",
+        "0.32",
+        "0.84",
+        "25.0",
+        "39.1",
+        "35.5",
+        "0.80",
+        "54.41"
+      ],
+      "ranks": [
+        1,
+        1,
+        3,
+        2,
+        null,
+        1,
+        2,
+        1,
+        2,
+        null,
+        2,
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "name": "OrthoSLAM (causal)",
+      "group": "With a DSM",
+      "postHoc": false,
+      "inertial": true,
+      "qualification": null,
+      "protocol": {
+        "alignment": "A noisy starting pose guides matching. Map matches georeference poses during optimization, and an initial reference camera height sets the vertical datum.",
+        "setup": "Uses IMU and relative altitude. DSM heights initialize and constrain matched landmarks. Scores the first estimate for each frame."
+      },
+      "metrics": [
+        "100.0",
+        "99.3",
+        "88.9",
+        "0.52",
+        "1.22",
+        "100.0",
+        "99.7",
+        "93.4",
+        "0.44",
+        "0.82",
+        "100.0",
+        "95.1",
+        "85.3",
+        "0.68",
+        "3.29"
+      ],
+      "ranks": [
+        1,
+        2,
+        2,
+        1,
+        2,
+        1,
+        1,
+        3,
+        null,
+        3,
+        1,
+        2,
+        2,
+        null,
+        2
+      ]
+    },
+    {
+      "name": "OrthoSLAM (final)",
+      "group": "With a DSM",
+      "postHoc": false,
+      "inertial": true,
+      "qualification": null,
+      "protocol": {
+        "alignment": "A noisy starting pose guides matching. Map matches georeference poses during optimization, and an initial reference camera height sets the vertical datum.",
+        "setup": "Uses IMU and relative altitude. DSM heights initialize and constrain matched landmarks. Scores poses after later local-window refinements."
+      },
+      "metrics": [
+        "100.0",
+        "98.7",
+        "89.1",
+        "0.52",
+        "1.21",
+        "100.0",
+        "99.4",
+        "93.6",
+        "0.42",
+        "0.79",
+        "100.0",
+        "95.7",
+        "85.8",
+        "0.66",
+        "3.20"
+      ],
+      "ranks": [
+        1,
+        3,
+        1,
+        1,
+        1,
+        1,
+        3,
+        2,
+        3,
+        2,
+        1,
+        1,
+        1,
+        null,
+        1
+      ]
+    }
+  ],
+  "geometry": [
+    {
+      "name": "OrthoSLAM sparse",
+      "protocol": {
+        "alignment": "Orthophoto matches anchor landmark XY directly in the map frame. Multiple views estimate landmark height.",
+        "setup": "Sparse landmarks from the final DSM-free OrthoSLAM optimization."
+      },
+      "metrics": [
+        "2.01",
+        "1.4",
+        "1.88",
+        "0.7",
+        "1.95",
+        "1.0"
+      ],
+      "ranks": [
+        3,
+        3,
+        2,
+        3,
+        1,
+        3
+      ]
+    },
+    {
+      "name": "OrthoSLAM + MVS",
+      "protocol": {
+        "alignment": "Uses fixed final DSM-free OrthoSLAM poses already in map coordinates.",
+        "setup": "Offline COLMAP multi-view stereo with the same images and settings as COLMAP + MVS."
+      },
+      "metrics": [
+        "1.31",
+        "16.0",
+        "1.50",
+        "5.6",
+        "2.42",
+        "2.7"
+      ],
+      "ranks": [
+        1,
+        2,
+        1,
+        1,
+        2,
+        2
+      ]
+    },
+    {
+      "name": "COLMAP + MVS",
+      "protocol": {
+        "alignment": "The dense cloud uses the same post-hoc orthophoto similarity as the COLMAP poses.",
+        "setup": "Offline COLMAP multi-view stereo with fixed COLMAP poses and the same images and settings as OrthoSLAM + MVS."
+      },
+      "metrics": [
+        "1.88",
+        "17.3",
+        "3.83",
+        "3.7",
+        "14.98",
+        "17.2"
+      ],
+      "ranks": [
+        2,
+        1,
+        3,
+        2,
+        3,
+        1
+      ]
+    }
+  ]
+}

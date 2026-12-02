@@ -1,0 +1,29 @@
+/* Add data-theme="light" or "dark" to override the system preference. */
+:root, [data-theme] {
+  color-scheme: light dark;
+  --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+  --title-weight: 700;
+  --subtitle-weight: 500;
+  --page: light-dark(#FFFFFF, #20221E);
+  --surface: light-dark(#F3F2ED, #292C26);
+  --ink: light-dark(#242420, #F6F4EC);
+  --muted: light-dark(#5D5D54, #C0BFB4);
+  --border: light-dark(#828177, #88877D);
+  --link: light-dark(#4C5C3E, #C4CDAE);
+  --on-link: light-dark(#FFFFFF, #202624);
+
+  /* Page labels share the same ink. Figure elements use the role colors below. */
+  --landmark: var(--ink);
+  --orthophoto: var(--ink);
+  --height: var(--ink);
+  --pose: var(--ink);
+
+  /* Material colors for the map, aircraft, and survey overlay. */
+  --figure-landmark: light-dark(#F0B15C, #DBAA60);
+  --figure-orthophoto: light-dark(#616C49, #87906D);
+  --figure-height: light-dark(#147F8D, #52B9BF);
+  --figure-pose: light-dark(#727770, #C6C7BC);
+  --flight-trail: linear-gradient(90deg, #906AD7, #4B84D7, #38B3B9, #68C07C, #E5C55E, #ED794F, #D84552);
+}
+[data-theme="light"] { color-scheme: light; }
+[data-theme="dark"] { color-scheme: dark; }

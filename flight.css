@@ -1,0 +1,240 @@
+.flight-player {
+  --player-border: #292929;
+  --player-muted: #b4b4b4;
+  --player-accent: #c9d9aa;
+  background: #000;
+  color: #f2f2f2;
+  border: 1px solid #363636;
+  border-radius: .65rem;
+  overflow: hidden;
+  isolation: isolate;
+  color-scheme: dark;
+  font-size: .86rem;
+}
+.player-transport, .player-panel-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-width: 0;
+  gap: .55rem 1rem;
+  padding: .55rem .8rem;
+  border-bottom: 1px solid var(--player-border);
+}
+.flight-player fieldset { display: flex; flex-wrap: wrap; gap: .4rem 1.15rem; border: 0; padding: 0; margin: 0 }
+.flight-player label { display: flex; align-items: center; gap: .38rem }
+.flight-player input { accent-color: var(--player-accent); margin: 0 }
+.flight-player button, .flight-player select {
+  min-height: 30px;
+  padding: .15rem .55rem;
+  border: 1px solid #383838;
+  border-radius: .3rem;
+  background: #0e0e0e;
+  color: inherit;
+  font: inherit;
+}
+.flight-player button:hover:not(:disabled), .flight-player button[aria-pressed="true"] { background: #222; border-color: #666 }
+.flight-player button:disabled, .flight-player select:disabled { opacity: .45; cursor: default }
+.player-stage { position: relative; display: grid; grid-template-columns: minmax(0, 1.8fr) minmax(0, 1fr); height: clamp(430px, 55vw, 610px) }
+.scene-panel, .camera-panel, .player-context { display: grid; grid-template-rows: auto minmax(0, 1fr); position: relative; min-width: 0; min-height: 0 }
+.player-panel-heading { min-height: 38px; font-weight: 650 }
+.player-panel-heading > span:last-child:not(:first-child) { color: var(--player-muted); font-weight: 500 }
+.player-stage canvas { display: block; width: 100%; height: 100%; min-height: 0; background: #000 }
+:is(#flight-scene, #flight-map) { cursor: grab; touch-action: none }
+:is(#flight-scene, #flight-map):active { cursor: grabbing }
+:is(#flight-scene, #flight-map):focus-visible { outline: 1px solid var(--player-accent); outline-offset: -1px }
+.player-side { display: grid; grid-template-rows: minmax(0, 1fr) minmax(0, 1fr); border-left: 1px solid var(--player-border); min-width: 0; min-height: 0 }
+.camera-panel { border-bottom: 1px solid var(--player-border) }
+.player-tabs { justify-content: flex-start; gap: .3rem; padding: .32rem .55rem }
+.player-tabs button { min-height: 26px; border-color: transparent; background: #000; padding-inline: .5rem }
+.player-status { position: absolute; inset: 0; align-content: center; text-align: center; padding: 1rem; background: #000; color: var(--player-muted) }
+.scene-note { position: absolute; bottom: .65rem; left: .7rem; padding: .2rem .45rem; background: #000c; color: var(--player-muted); pointer-events: none; font-size: .75rem }
+.scene-note:empty { display: none }
+.elevation-legend { color: var(--player-muted) }
+.player-transport { justify-content: flex-start; border-block: 1px solid var(--player-border) 0; gap: .7rem; font-variant-numeric: tabular-nums }
+.player-transport input[type="range"] { flex: 1; min-width: 30px }
+.processing-control { white-space: nowrap }
+.processing-control:has(:disabled) { color: var(--player-muted) }
+.player-transport output { white-space: nowrap; color: #e5e5e5 }
+#flight-play { width: 38px; color: var(--player-accent); border-color: #626b53 }
+.flight-plots { overflow: auto; padding: .25rem .7rem .5rem; scrollbar-color: #555 #000 }
+.flight-plots section { padding: .35rem 0; border-bottom: 1px solid var(--player-border) }
+.flight-plots h4 { margin: 0 0 .15rem; font-size: .76rem; font-weight: 600 }
+.flight-plots canvas { height: 72px; cursor: crosshair }
+.plot-legend { display: flex; flex-wrap: wrap; gap: .05rem .6rem; color: var(--player-muted); font-size: .68rem }
+.plot-legend > span { display: inline-flex; align-items: baseline; flex-wrap: wrap; gap: .25rem }
+.plot-legend > span::before { content: ""; align-self: center; width: .5rem; height: 2px; background: var(--line-color) }
+.plot-legend output { color: #f2f2f2; font-weight: 650; font-size: .8rem; font-variant-numeric: tabular-nums }
+@media (max-width: 720px) {
+  .player-stage { grid-template-columns: 1fr; grid-template-rows: 355px auto; height: auto }
+  .player-side { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-rows: 245px; border-left: 0; border-top: 1px solid var(--player-border) }
+  .camera-panel { border-bottom: 0; border-right: 1px solid var(--player-border) }
+  .player-tabs { flex-wrap: wrap; gap: .05rem }
+  .player-tabs button { padding-inline: .35rem }
+  .player-transport, .player-panel-heading { padding-inline: .5rem }
+}
+@media (max-width: 400px) {
+  .flight-player fieldset { gap: .25rem .55rem }
+  .flight-player { font-size: .76rem }
+  .player-transport { gap: .38rem }
+}
+
+#flight-video,#flight-camera { width: 100%; height: 100%; min-height: 0; object-fit: contain; background: #000 }
+#flight-time { min-width: 6rem }
+.player-transport { flex-wrap: wrap }
+
+.viewer-icons { position: absolute; pointer-events: none }
+.viewer-tools {
+  position: relative; z-index: 3; display: flex; justify-content: space-between; gap: .45rem;
+  align-items: center; padding: .4rem .6rem; border-bottom: 1px solid var(--player-border);
+  background: #101313;
+}
+.viewer-tool-group, .scene-tools { display: flex; align-items: center; gap: .26rem }
+.flight-player .viewer-icon {
+  position: relative; display: grid; width: 34px; min-height: 34px; padding: 0; place-items: center;
+  border: 1px solid transparent; border-radius: .38rem; background: #ffffff09; color: #eaecea;
+  cursor: pointer; list-style: none;
+}
+.viewer-icon::-webkit-details-marker { display: none }
+.viewer-icon > svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round }
+.flight-player :is(.methods-button, .metrics-button) {
+  display: flex; align-items: center; gap: .3rem; width: auto; padding-inline: .45rem;
+  border-color: #4e574d; white-space: nowrap;
+}
+.flight-player .viewer-icon:hover, .flight-player .viewer-icon[aria-pressed="true"],
+.viewer-menu[open] > .viewer-icon, .viewer-icon[data-active] { background: #ccdca825; border-color: #a5b88f63; color: #d9e7c2 }
+.viewer-icon:focus-visible { outline: 2px solid var(--player-accent); outline-offset: 2px }
+.viewer-icon > .viewer-alternate, .viewer-icon[data-alternate] > svg:first-child { display: none }
+.viewer-icon[data-alternate] > .viewer-alternate { display: block }
+.viewer-icon[data-tooltip]::after {
+  content: attr(data-tooltip); position: absolute; z-index: 5; display: none; pointer-events: none;
+  inset-block-start: calc(100% + 7px); inset-inline-start: 50%; transform: translateX(-50%);
+  padding: .25rem .48rem; border: 1px solid #474c46; border-radius: .28rem; color: #fafafa;
+  background: #181b19; font-size: .75rem; line-height: 1.2; white-space: nowrap;
+}
+.viewer-icon:focus-visible::after { display: block }
+@media (hover: hover) {
+  .viewer-icon:hover:not(:disabled)::after { display: block }
+  .flight-player:has(.viewer-icon:hover:not(:disabled)) .viewer-icon:focus-visible:not(:hover)::after { display: none }
+}
+.viewer-menu[open] > .viewer-icon::after { display: none }
+#follow-menu > summary::after, .player-transport .viewer-icon::after { inset-inline-start: 0; transform: none }
+#full-viewer::after { inset-inline-start: auto; inset-inline-end: 0; transform: none }
+.scene-tools .viewer-icon::after, .player-transport .viewer-icon::after { inset-block-start: auto; inset-block-end: calc(100% + 7px) }
+.scene-tools .viewer-icon::after { inset-inline-start: auto; inset-inline-end: 0; transform: none }
+.viewer-menu-panel {
+  position: absolute; inset-block-start: calc(100% + .38rem); inset-inline-end: .6rem;
+  display: grid; gap: .8rem; width: min(340px, calc(100% - 1.2rem));
+  max-height: min(27rem, 60vh); overflow: auto; padding: .8rem;
+  background: #151818; border: 1px solid #3e433e; border-radius: .46rem; box-shadow: 0 8px 20px #0009;
+}
+#follow-menu .viewer-menu-panel { inset-inline: .6rem auto; width: min(290px, calc(100% - 1.2rem)) }
+#scene-follow { max-width: 62%; margin-inline-start: auto }
+#point-cloud { min-width: 0; max-width: 80%; margin-inline-start: auto }
+#scene-layers { gap: .55rem .9rem }
+#method-layers, #baseline-layers { display: grid; gap: .28rem }
+.track-choice, .trajectory-colors { display: flex; align-items: center; justify-content: space-between; gap: .5rem }
+.track-choice label { min-width: 0; overflow-wrap: anywhere }
+.track-choice input[type="color"], .track-palette input[type="color"], .flight-player .track-color-swatch {
+  flex: none; width: 28px; min-height: 26px; height: 26px; padding: 3px; cursor: pointer;
+}
+.track-choice input[type="color"]:disabled { opacity: .4; cursor: default }
+.flight-player .track-color-swatch { background: #5d5d5d; border-color: #747474 }
+.track-color-swatch span { display: block; width: 100%; height: 100%; background: var(--track-swatch); border-radius: 2px }
+.track-palette { display: flex; justify-content: end; align-items: center; gap: .35rem; padding-block: .2rem }
+#choose-rainbow { display: flex; align-items: center; gap: .38rem }
+#choose-rainbow span { width: 1.1rem; height: .72rem; border-radius: 2px; background: var(--trajectory-rainbow) }
+.trajectory-colors { justify-content: end }
+.trajectory-colors button { flex: none; font-size: .76rem }
+#scene-layers label:last-of-type { min-height: 30px }
+.baselines { border-top: 1px solid var(--player-border); padding-top: .65rem }
+.baseline-heading { font-weight: 650 }
+.baselines fieldset { padding-top: .55rem; display: grid; grid-template-columns: 1fr }
+.baselines label:has(:disabled), .scene-sliders output, #baseline-count { color: var(--player-muted) }
+#baseline-count:not(:empty) { margin-inline-start: .4rem }
+.scene-sliders { display: grid; gap: .45rem; padding-top: .7rem; border-top: 1px solid var(--player-border) }
+.scene-sliders label { display: grid; grid-template-columns: 1fr auto; gap: .1rem .4rem; font-variant-numeric: tabular-nums }
+.scene-sliders input { grid-column: 1 / -1; width: 100%; min-height: 23px }
+.viewer-help { display: grid; gap: .55rem; margin: 0 }
+.viewer-help > div { display: grid; grid-template-columns: 3.45rem 1fr; gap: .4rem }
+.viewer-help dt { font-weight: 600; color: #f2f2f2 }
+.viewer-help dd { margin: 0; color: var(--player-muted) }
+
+.scene-panel { grid-template-rows: minmax(0, 1fr) }
+.track-legend {
+  display: flex; flex-wrap: wrap; gap: .28rem .85rem; margin: 0; padding: .35rem .7rem;
+  border-bottom: 1px solid var(--player-border); background: #0c0d0d; list-style: none;
+}
+.track-legend[hidden] { display: none }
+.track-legend li { display: flex; align-items: center; gap: .36rem; font-size: .77rem }
+.track-timing { color: var(--player-muted); font-variant-numeric: tabular-nums }
+.track-legend li::before { content: ""; width: 1.05rem; height: 3px; border-radius: 5px; background: var(--track-marker) }
+.track-tooltip {
+  position: absolute; z-index: 2; max-width: calc(100% - 1rem); padding: .24rem .42rem;
+  border: 1px solid #526052; border-radius: .25rem; background: #101313f5;
+  color: #fff; font-size: .77rem; pointer-events: none;
+}
+.scene-tools { position: absolute; right: .55rem; bottom: .55rem }
+.scene-tools[hidden] { display: none }
+.scene-tools .viewer-icon { background: #101313e5; border-color: #333b32 }
+.scene-overlay { position: absolute; top: .6rem; left: .6rem; background: #000b; padding: .2rem .4rem }
+.scene-note { max-width: calc(100% - 92px) }
+.fullscreen-catalog {
+  position: absolute; z-index: 2; inset: .45rem auto .45rem .45rem;
+  display: flex; flex-direction: column; align-items: start; gap: .35rem; max-width: calc(100% - .9rem);
+  pointer-events: none;
+}
+.fullscreen-catalog > * { pointer-events: auto }
+#sequence-toggle { flex: none; background: #131616 }
+#sequence-toggle::after { inset-inline-start: 0; transform: none }
+.sequence-drawer {
+  min-height: 0; width: min(324px, 100%); overflow: auto; overscroll-behavior: contain;
+  padding: .6rem; background: #111414f5; border: 1px solid #465046; border-radius: .4rem;
+}
+.sequence-drawer .sequence-toolbar { margin: 0 }
+.sequence-drawer .sequences { grid-auto-flow: row; grid-auto-columns: auto; grid-template-columns: repeat(2, minmax(0, 1fr)); margin-bottom: 0 }
+.sequence-drawer .sequence { padding: 0 }
+.sequence-drawer .sequence[aria-pressed="true"] { outline-color: var(--player-accent) }
+.sequence-drawer .sequence small, .sequence-drawer #catalog-size { color: var(--player-muted) }
+.camera-panel:has(.camera-metrics:not([hidden])) { grid-template-rows: auto auto minmax(0, 1fr) }
+.camera-metrics { max-height: 5rem; overflow: auto; padding: .42rem .5rem; border-bottom: 1px solid var(--player-border); background: #101313 }
+#current-errors { display: grid; gap: .26rem; color: var(--player-muted) }
+.error-chip { display: flex; flex-wrap: wrap; align-items: baseline; gap: .04rem .5rem; padding-inline-start: .44rem; border-inline-start: 2px solid var(--track-color); font-size: .75rem }
+.error-chip > span { color: #f2f2f2 }
+.error-chip output { color: #f2f2f2; font-variant-numeric: tabular-nums; font-size: .82rem; font-weight: 650 }
+body:has(.flight-player[data-expanded]) { overflow: hidden }
+#flight-player[data-expanded], #flight-player:fullscreen {
+  display: flex;
+  flex-direction: column;
+  border: 0;
+  border-radius: 0;
+  overflow: auto;
+  overscroll-behavior: contain;
+  background: #000;
+  padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+}
+#flight-player[data-expanded] { position: fixed; z-index: 100; inset: 0; width: 100%; height: 100vh; height: 100dvh }
+#flight-player:is(:fullscreen, [data-expanded]) > .viewer-tools { position: sticky; top: 0 }
+#flight-player:is(:fullscreen, [data-expanded]) .player-stage { flex: 1; min-height: 42vh }
+#flight-player:is(:fullscreen, [data-expanded]) .player-transport { position: sticky; bottom: 0; z-index: 1; background: #000 }
+@media (max-width: 720px) {
+  #flight-player:is(:fullscreen, [data-expanded]) .player-stage { grid-template-rows: minmax(175px, 1.4fr) minmax(130px, 1fr); min-height: 310px }
+  #flight-player:is(:fullscreen, [data-expanded]) .player-side { grid-template-rows: minmax(0, 1fr) }
+}
+@media (pointer: coarse) {
+  .flight-player button, .flight-player select { min-height: 38px }
+}
+
+@media (max-width: 480px) {
+  .viewer-tools { padding-inline: .4rem; flex-wrap: wrap }
+  .viewer-tools > .viewer-tool-group:last-child { margin-inline-start: auto }
+  .viewer-tool-group { gap: .2rem }
+  .flight-player .viewer-icon { width: 32px; min-height: 35px }
+  .flight-player :is(.methods-button, .metrics-button) { width: auto }
+  .camera-metrics { padding-inline: .3rem }
+  .camera-panel .player-panel-heading > span:first-child { display: none }
+  #camera-time { white-space: nowrap }
+}
+@media (max-width: 360px) {
+  .flight-player .viewer-icon { width: 29px }
+  .flight-player :is(.methods-button, .metrics-button) { width: auto; padding-inline: .25rem }
+}

@@ -1,0 +1,1 @@
+[{"id":"mvs","label":"OrthoSLAM + MVS","count":22000,"file":"catalog/clouds/UAVScenes_HKisland03-mvs.bin"},{"id":"colmap","label":"COLMAP + MVS","count":22000,"file":"catalog/clouds/UAVScenes_HKisland03-colmap.bin"}]

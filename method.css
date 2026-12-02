@@ -1,0 +1,101 @@
+.method {
+  --tracked: light-dark(#215a85, #9dd2f2);
+  --selected: light-dark(#80580f, #e8c982);
+  --matched: light-dark(#196958, #88d3bb);
+  --optimized: light-dark(#68528b, #cbafe9);
+  --pipeline-edge: color-mix(in srgb, var(--border) 47%, transparent);
+}
+.method-toolbar, .method-transport { display: flex; align-items: center; flex-wrap: wrap; gap: .5rem; padding: .75rem 1rem }
+.method-toolbar { justify-content: space-between; flex-wrap: nowrap; border-bottom: 1px solid var(--pipeline-edge) }
+.method-tabs { display: flex; flex-wrap: wrap; gap: .38rem }
+.method button, .method select {
+  color: var(--ink); background: var(--page); border: 1px solid var(--pipeline-edge);
+  border-radius: .3rem; padding: .35rem .65rem; font-size: .85rem; font-family: inherit;
+}
+.method button[aria-pressed="true"] { color: var(--on-link); background: var(--link); border-color: var(--link) }
+.method .method-icon { position: relative; display: grid; place-items: center; flex: none; width: 36px; height: 36px; padding: 0 }
+.method-icon svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.65; stroke-linecap: round; stroke-linejoin: round }
+.method-icon::after {
+  content: attr(aria-label); position: absolute; z-index: 2; inset-inline-start: 0; inset-block-end: calc(100% + 6px);
+  display: none; width: max-content; padding: .25rem .45rem; color: var(--ink); background: var(--page);
+  border: 1px solid var(--pipeline-edge); border-radius: .28rem; font-size: .75rem; pointer-events: none;
+}
+.method-toolbar .method-icon::after { inset-inline: auto 0; inset-block: calc(100% + 6px) auto }
+.method-icon:focus-visible::after { display: block }
+@media (hover: hover) {
+  .method-icon:hover:not(:disabled)::after { display: block }
+  .method:has(.method-icon:hover:not(:disabled)) .method-icon:focus-visible:not(:hover)::after { display: none }
+}
+.method button:focus-visible, .method input:focus-visible, .method select:focus-visible { outline: 2px solid var(--figure-height); outline-offset: 2px }
+.pipeline-overview { background: var(--page); border-bottom: 1px solid var(--pipeline-edge); overflow: auto }
+.pipeline-overview svg { display: block; width: 100%; min-width: 750px }
+.pipeline-overview .diagram-panel { fill: var(--surface); stroke: var(--pipeline-edge) }
+.pipeline-overview .stage-node { cursor: pointer }
+.pipeline-overview .stage-node rect { fill: var(--page); stroke: var(--pipeline-edge) }
+.pipeline-overview .stage-node:hover rect, .pipeline-overview .stage-node[data-active] rect { stroke: var(--stage-color); stroke-width: 2; fill: color-mix(in srgb, var(--stage-color) 10%, var(--page)) }
+.pipeline-overview .stage-node:hover .heading, .pipeline-overview .stage-node[data-active] .heading { fill: var(--stage-color) }
+.method svg text { fill: var(--muted); font: 15px var(--font-sans) }
+.method svg text.heading { fill: var(--ink); font-size: 17px; font-weight: 650 }
+.method svg text.small { font-size: 13px }
+.method svg .flow { fill: none; stroke: var(--border); stroke-width: 1.5 }
+.method svg .feedback { stroke: var(--matched); stroke-dasharray: 5 4 }
+.method svg .highlight { stroke: var(--stage-color); stroke-width: 2.3 }
+.method svg .map-tint { fill: var(--page); fill-opacity: .25 }
+.method svg .ground { filter: saturate(.5) }
+.method svg .anchor { stroke: var(--matched); fill: none; stroke-width: 1.6 }
+.method svg .ray { stroke: var(--optimized); opacity: .8 }
+.method-inspector { display: grid; grid-template-columns: minmax(0, 1.75fr) minmax(0, 1fr); gap: clamp(.75rem, 2vw, 1.6rem); padding: clamp(.75rem, 2vw, 1.25rem) }
+.method-visual { min-width: 0; background: var(--page); border: 1px solid var(--pipeline-edge); border-radius: .35rem }
+.method-visual svg { width: 100%; display: block }
+.method-visual svg[data-step="4"] { cursor: grab; touch-action: pan-y }
+.method-visual [data-match] { cursor: pointer }
+.method-stage-controls { padding: .2rem .65rem .65rem }
+.method-stage-controls label, #factor-control { display: flex; align-items: center; flex-wrap: wrap; gap: .45rem; font-size: .85rem; color: var(--muted) }
+.method input[type=range] { min-width: 3.5rem; flex: 1; accent-color: var(--link) }
+.method output { color: var(--ink); font-variant-numeric: tabular-nums; white-space: nowrap }
+.method-detail h3 { margin: 0 0 .45rem; font-size: 1.14rem }
+.method-detail p, .method-io { color: var(--muted); font-size: .9rem }
+#factor-control { margin: .8rem 0 }
+#ba-factor { max-width: 100% }
+.method-io { display: grid; gap: .38rem; margin: .8rem 0 0 }
+.method-io > div { display: grid; grid-template-columns: 3.6rem 1fr; gap: .5rem }
+.method-io dt { color: var(--ink); font-weight: 650 }
+.method-io dd { margin: 0 }
+.method-transport { border-top: 1px solid var(--pipeline-edge) }
+.method-transport span { font-size: .8rem; color: var(--muted); margin-inline-start: .3rem }
+.method-dialog {
+  position: fixed; inset: 0; width: 100%; height: 100%; height: 100dvh;
+  max-width: none; max-height: none; margin: 0; padding: 0; border: 0; overflow: hidden;
+}
+body:has(.method-dialog[open]) { overflow: hidden }
+.pipeline:fullscreen, .method-dialog > .pipeline {
+  display: grid; grid-template-rows: auto minmax(0, 1fr) auto;
+  width: 100%; height: 100%; margin: 0; border: 0; border-radius: 0;
+  padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+  color: var(--ink); background: var(--surface);
+}
+:is(.pipeline:fullscreen, .method-dialog > .pipeline) .method-content { overflow: auto; overscroll-behavior: contain }
+:is(.pipeline:fullscreen, .method-dialog > .pipeline) .method-inspector { width: min(100%, 85rem); margin-inline: auto }
+@media (min-width: 961px) and (min-height: 620px) {
+  :is(.pipeline:fullscreen, .method-dialog > .pipeline) .method-content {
+    display: grid; grid-template-rows: minmax(0, .9fr) minmax(0, 1.1fr);
+  }
+  :is(.pipeline:fullscreen, .method-dialog > .pipeline) #pipeline-diagram {
+    width: min(100%, 85rem); height: 100%; margin-inline: auto;
+  }
+  :is(.pipeline:fullscreen, .method-dialog > .pipeline) .method-inspector { grid-template-rows: minmax(0, 1fr) }
+  :is(.pipeline:fullscreen, .method-dialog > .pipeline) .method-visual {
+    display: grid; grid-template-rows: minmax(0, 1fr) auto; min-height: 0;
+  }
+  :is(.pipeline:fullscreen, .method-dialog > .pipeline) #method-figure { height: 100% }
+  :is(.pipeline:fullscreen, .method-dialog > .pipeline) .method-detail {
+    align-self: center; max-height: 100%; overflow: auto;
+  }
+}
+@media (max-width: 760px) {
+  .method-inspector { grid-template-columns: 1fr }
+  .method-toolbar, .method-transport { padding-inline: .75rem }
+  .method-transport input { flex-basis: 100%; order: 1 }
+  :is(.pipeline:fullscreen, .method-dialog > .pipeline) .method-toolbar { align-items: flex-start }
+  :is(.pipeline:fullscreen, .method-dialog > .pipeline) .method-transport input { flex-basis: 4rem; order: 0 }
+}
