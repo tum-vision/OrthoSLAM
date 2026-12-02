@@ -1,0 +1,7 @@
+dataset,study,year_or_m_per_pixel,success_rate_percent,xy_m,r_at_5_percent
+MultiFly,DOP age,2026,100.0,1.03,97.3
+MultiFly,DOP age,2022,87.5,1.12,82.5
+MultiFly,DOP age,2016,50.0,9.50,32.8
+MultiFly,Resolution,0.20,100.0,1.03,97.3
+MultiFly,Resolution,0.50,87.5,1.18,91.1
+MultiFly,Resolution,1.50,62.5,2.13,65.5
