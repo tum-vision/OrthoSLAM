@@ -3,10 +3,10 @@
 ## Reproduce the paper
 
 Use the flight list in [`configs/flights.json`](../configs/flights.json) to
-choose the downloads. The [prepared benchmark inputs](https://github.com/ussaema/OrthoSLAM/releases/download/benchmark-maps-v1/orthoslam-prepared-inputs-with-startup.tar.gz)
+choose the downloads. The [prepared benchmark inputs](https://github.com/tum-vision/OrthoSLAM/releases/download/benchmark-maps-v1/orthoslam-prepared-inputs-with-startup.tar.gz)
 supply the camera calibration, sensor streams, first-frame map matches,
 scoring trajectories, and reconstruction reference grids for all 36 flights.
-Download the [map archives](https://github.com/ussaema/OrthoSLAM/releases/tag/benchmark-maps-v1)
+Download the [map archives](https://github.com/tum-vision/OrthoSLAM/releases/tag/benchmark-maps-v1)
 for UAVScenes and MultiFly, then verify the extracted files before adding
 the original media. See [map sources and licenses](LICENSES.md).
 

@@ -1,6 +1,6 @@
 # Map sources and licenses
 
-The map files retain their source licenses. The [benchmark map downloads](https://github.com/ussaema/OrthoSLAM/releases/tag/benchmark-maps-v1) contain the exact UAVScenes and MultiFly rasters used by the benchmark tools. Each archive includes its attribution and a SHA-256 manifest.
+The map files retain their source licenses. The [benchmark map downloads](https://github.com/tum-vision/OrthoSLAM/releases/tag/benchmark-maps-v1) contain the exact UAVScenes and MultiFly rasters used by the benchmark tools. Each archive includes its attribution and a SHA-256 manifest.
 
 | Dataset | Map products and download |
 | --- | --- |
