@@ -18,7 +18,7 @@
   <img src="assets/badges/paper.svg" alt="Paper">
   <img src="assets/badges/video.svg" alt="Video">
   <a href="data/README.md"><img src="assets/badges/datasets.svg" alt="Datasets"></a>
-  <a href="data/LICENSES.md"><img src="assets/badges/license.svg" alt="Dataset licenses"></a>
+  <a href="LICENSE"><img src="assets/badges/license.svg" alt="BSD 3-Clause software license"></a>
 </p>
 
 <p>
@@ -162,3 +162,10 @@ inputs and flags. Fresh scores can vary across runs and environments.
 | [data/](data/) and [datasets/](datasets/) | Dataset downloads, map licenses, and preparation code |
 | [configs/](configs/) | Flight intervals and study selections |
 | [scripts/](scripts/) | Inference, experiments, and evaluation |
+
+## License
+
+The OrthoSLAM source code is released under the [BSD 3-Clause License](LICENSE).
+The [Basalt license and copyright notice](LICENSE-Basalt) apply to the parts
+adapted from [Basalt](https://github.com/VladyslavUsenko/basalt).
+Dataset and map terms are documented in [data/LICENSES.md](data/LICENSES.md).
