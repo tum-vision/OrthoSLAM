@@ -14,9 +14,9 @@
 <h1>Aerial Localization and Mapping without a Surface Model</h1>
 
 <p>
-  <img src="assets/badges/project.svg" alt="Project Page">
+  <a href="https://tum-vision.github.io/OrthoSLAM/"><img src="assets/badges/project.svg" alt="Project Page"></a>
   <img src="assets/badges/paper.svg" alt="Paper">
-  <img src="assets/badges/video.svg" alt="Video">
+  <a href="https://tum-vision.github.io/OrthoSLAM/#video"><img src="assets/badges/video.svg" alt="Video"></a>
   <a href="data/README.md"><img src="assets/badges/datasets.svg" alt="Datasets"></a>
   <a href="LICENSE"><img src="assets/badges/license.svg" alt="BSD 3-Clause software license"></a>
 </p>
@@ -73,7 +73,7 @@ TBB, CMake, and a C++17 compiler. On Ubuntu 22.04:
 
 ```sh
 sudo apt install build-essential cmake git libeigen3-dev libopencv-dev libtbb-dev
-git clone --branch release --single-branch https://github.com/ussaema/OrthoSLAM.git
+git clone --branch main --single-branch https://github.com/tum-vision/OrthoSLAM.git
 cd OrthoSLAM
 python3.10 -m venv .venv
 source .venv/bin/activate
