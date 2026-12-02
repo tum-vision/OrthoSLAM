@@ -113,7 +113,7 @@
     </mask>
   </defs>
   <title id="title">OrthoSLAM builds a sparse 3D map in flight</title>
-  <desc id="description">A drone illustration moves from left to right along the HKisland01 path. The first three video thumbnails are linked to a shared landmark as the flight unfolds. Camera frustums and sparse landmarks appear above the orthophoto.</desc>
+  <desc id="description">A drone moves along the HKisland01 flight. A vertical anchor is visible from the start. The first two images contribute different height estimates. When the third image is added, the three rays converge to a shared height on the anchor. Camera frustums and sparse landmarks grow above the orthophoto.</desc>
   <defs>
     <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
   </defs>
@@ -392,16 +392,15 @@
         </g>
         <animate dur="9.6s" repeatCount="indefinite" keyTimes="0.0000000;0.0250000;0.0479167;0.9020833;0.9822917;1.0000000" values="0;0;1;1;0;0" attributeName="opacity"/>
       </g>
-      <g id="line2d_1" opacity="0">
-        <path d="M 325.996415 263.113223 L 325.996415 225.514045 " clip-path="url(#p91a826fced)" style="fill: none; stroke-dasharray: 4.5,3; stroke-dashoffset: 0; stroke: #ffffff; stroke-width: 4"/>
-        <path d="M 325.996415 263.113223 L 325.996415 225.514045 " clip-path="url(#p91a826fced)" style="fill: none; stroke-dasharray: 4.5,3; stroke-dashoffset: 0; stroke: #0072b2; stroke-width: 1.5"/>
-        <animate dur="9.6s" repeatCount="indefinite" keyTimes="0.0000000;0.4432657;0.4745157;0.9020833;0.9822917;1.0000000" values="0;0;1;1;0;0" attributeName="opacity"/>
-      </g>
+      <g id="line2d_1" opacity="1">
+        <path d="M 325.996415 263.113223 L 325.996415 209.514045" clip-path="url(#p91a826fced)" style="fill: none; stroke-dasharray: 4.5,3; stroke-dashoffset: 0; stroke: #ffffff; stroke-width: 4"/>
+        <path d="M 325.996415 263.113223 L 325.996415 209.514045" clip-path="url(#p91a826fced)" style="fill: none; stroke-dasharray: 4.5,3; stroke-dashoffset: 0; stroke: #0072b2; stroke-width: 1.5"/>
+        </g>
       <g id="height-dimension-backing" opacity="0">
         <path d="M 313.036415 258.832394 L 313.036415 229.794874 " clip-path="url(#p91a826fced)" style="fill: none; stroke: #ffffff; stroke-width: 2.9; stroke-linejoin: miter"/>
         <path d="M 314.656415 254.332394 L 313.036415 258.832394 L 311.416415 254.332394 z " clip-path="url(#p91a826fced)" style="fill: #ffffff; stroke: #ffffff; stroke-width: 2.9; stroke-linejoin: miter"/>
         <path d="M 311.416415 234.294874 L 313.036415 229.794874 L 314.656415 234.294874 z " clip-path="url(#p91a826fced)" style="fill: #ffffff; stroke: #ffffff; stroke-width: 2.9; stroke-linejoin: miter"/>
-        <animate dur="9.6s" repeatCount="indefinite" keyTimes="0.0000000;0.4432657;0.4745157;0.9020833;0.9822917;1.0000000" values="0;0;1;1;0;0" attributeName="opacity"/>
+        <animate dur="9.6s" repeatCount="indefinite" keyTimes="0.0000000;0.5210000;0.5522500;0.9020833;0.9822917;1.0000000" values="0;0;1;1;0;0" attributeName="opacity"/>
       </g>
       <g id="PathCollection_2" opacity="0">
         <defs>
@@ -410,13 +409,13 @@
         <g clip-path="url(#p91a826fced)">
           <use xlink:href="#mc53b3c1673" x="325.996415" y="263.113223" style="fill: #ffffff; stroke: #0072b2; stroke-width: 1.6"/>
         </g>
-        <animate dur="9.6s" repeatCount="indefinite" keyTimes="0.0000000;0.4432657;0.4745157;0.9020833;0.9822917;1.0000000" values="0;0;1;1;0;0" attributeName="opacity"/>
+        <animate dur="9.6s" repeatCount="indefinite" keyTimes="0.0000000;0.5210000;0.5522500;0.9020833;0.9822917;1.0000000" values="0;0;1;1;0;0" attributeName="opacity"/>
       </g>
       <g id="height-dimension" opacity="0">
         <path d="M 313.036415 261.489461 L 313.036415 227.137808 " clip-path="url(#p91a826fced)" style="fill: none; stroke: #e69f00; stroke-width: 1.1; stroke-linejoin: miter"/>
         <path d="M 314.656415 256.989461 L 313.036415 261.489461 L 311.416415 256.989461 z " clip-path="url(#p91a826fced)" style="fill: #e69f00; stroke: #e69f00; stroke-width: 1.1; stroke-linejoin: miter"/>
         <path d="M 311.416415 231.637808 L 313.036415 227.137808 L 314.656415 231.637808 z " clip-path="url(#p91a826fced)" style="fill: #e69f00; stroke: #e69f00; stroke-width: 1.1; stroke-linejoin: miter"/>
-        <animate dur="9.6s" repeatCount="indefinite" keyTimes="0.0000000;0.4432657;0.4745157;0.9020833;0.9822917;1.0000000" values="0;0;1;1;0;0" attributeName="opacity"/>
+        <animate dur="9.6s" repeatCount="indefinite" keyTimes="0.0000000;0.5210000;0.5522500;0.9020833;0.9822917;1.0000000" values="0;0;1;1;0;0" attributeName="opacity"/>
       </g>
       <g id="PathCollection_3" opacity="0">
         <defs>
@@ -425,11 +424,11 @@
         <g clip-path="url(#p91a826fced)">
           <use xlink:href="#mc53ae48803" x="325.996415" y="225.514045" style="fill: #0072b2; stroke: #ffffff; stroke-width: 1.5"/>
         </g>
-        <animate dur="9.6s" repeatCount="indefinite" keyTimes="0.0000000;0.4432657;0.4745157;0.9020833;0.9822917;1.0000000" values="0;0;1;1;0;0" attributeName="opacity"/>
+        <animate dur="9.6s" repeatCount="indefinite" keyTimes="0.0000000;0.5210000;0.5522500;0.9020833;0.9822917;1.0000000" values="0;0;1;1;0;0" attributeName="opacity"/>
       </g>
       <circle cx="325.996415" cy="225.514045" r="4.3" fill="none" stroke="#0072b2" opacity="0" stroke-width="1.35">
-        <animate dur="9.6s" repeatCount="indefinite" keyTimes="0.0000000;0.4495157;0.4620157;0.5328490;1.0000000" values="0;0;0.78;0;0" attributeName="opacity"/>
-        <animate dur="9.6s" repeatCount="indefinite" keyTimes="0.0000000;0.4495157;0.5328490;1.0000000" values="4.3;4.3;10.3;10.3" attributeName="r"/>
+        <animate dur="9.6s" repeatCount="indefinite" keyTimes="0.0000000;0.5330000;0.5455000;0.6163333;1.0000000" values="0;0;0.78;0;0" attributeName="opacity"/>
+        <animate dur="9.6s" repeatCount="indefinite" keyTimes="0.0000000;0.5330000;0.6163333;1.0000000" values="4.3;4.3;10.3;10.3" attributeName="r"/>
       </circle>
       <g id="slam-to-estimated-heights-backing">
         <path d="M 103.92 148.08 C 67.92 236.64 237.12 236.64 284.895137 243.669028 " clip-path="url(#p91a826fced)" style="fill: none; stroke: #ffffff; stroke-width: 3; stroke-linejoin: miter"/>
@@ -466,32 +465,32 @@
         <path d="M 181.503012 57.999137 L 236.391235 58.099026 L 290.890405 58.009366 " clip-path="url(#p91a826fced)" style="fill: none; stroke: #009e73; stroke-width: 1.1; stroke-linecap: round"/>
       </g>
       <g id="illustrated-feature-link-0-view-0" opacity="0">
-        <path d="M 181.503012 57.999137 L 325.996415 225.514045 " clip-path="url(#p91a826fced)" style="fill: none; stroke: #ffffff; stroke-width: 2.7; stroke-linecap: round" pathLength="1" stroke-dasharray="1 1" stroke-dashoffset="1">
+        <path d="M 181.503012 57.999137 L 325.996415 245.514045" clip-path="url(#p91a826fced)" style="fill: none; stroke: #ffffff; stroke-width: 2.7; stroke-linecap: round" pathLength="1" stroke-dasharray="1 1" stroke-dashoffset="1">
           <animate dur="9.6s" repeatCount="indefinite" keyTimes="0.0000000;0.0250000;0.0791667;1.0000000" values="1;1;0;0" attributeName="stroke-dashoffset"/>
-        </path>
-        <path d="M 181.503012 57.999137 L 325.996415 225.514045 " clip-path="url(#p91a826fced)" style="fill: none; stroke: #0072b2; stroke-width: 1.15; stroke-linecap: round" pathLength="1" stroke-dasharray="1 1" stroke-dashoffset="1">
+        <animate dur="9.6s" repeatCount="indefinite" keyTimes="0.0000000;0.2240000;0.3050000;0.4500000;0.5210000;1.0000000" values="M 181.503012 57.999137 L 325.996415 245.514045;M 181.503012 57.999137 L 325.996415 245.514045;M 181.503012 57.999137 L 325.996415 233.514045;M 181.503012 57.999137 L 325.996415 233.514045;M 181.503012 57.999137 L 325.996415 225.514045;M 181.503012 57.999137 L 325.996415 225.514045" attributeName="d" calcMode="spline" keySplines="0.33 0 0.67 1;0.33 0 0.67 1;0.33 0 0.67 1;0.33 0 0.67 1;0.33 0 0.67 1"/></path>
+        <path d="M 181.503012 57.999137 L 325.996415 245.514045" clip-path="url(#p91a826fced)" style="fill: none; stroke: #0072b2; stroke-width: 1.15; stroke-linecap: round" pathLength="1" stroke-dasharray="1 1" stroke-dashoffset="1">
           <animate dur="9.6s" repeatCount="indefinite" keyTimes="0.0000000;0.0250000;0.0791667;1.0000000" values="1;1;0;0" attributeName="stroke-dashoffset"/>
-        </path>
+        <animate dur="9.6s" repeatCount="indefinite" keyTimes="0.0000000;0.2240000;0.3050000;0.4500000;0.5210000;1.0000000" values="M 181.503012 57.999137 L 325.996415 245.514045;M 181.503012 57.999137 L 325.996415 245.514045;M 181.503012 57.999137 L 325.996415 233.514045;M 181.503012 57.999137 L 325.996415 233.514045;M 181.503012 57.999137 L 325.996415 225.514045;M 181.503012 57.999137 L 325.996415 225.514045" attributeName="d" calcMode="spline" keySplines="0.33 0 0.67 1;0.33 0 0.67 1;0.33 0 0.67 1;0.33 0 0.67 1;0.33 0 0.67 1"/></path>
         <animate dur="9.6s" repeatCount="indefinite" keyTimes="0.0000000;0.0250000;0.0510417;0.9020833;0.9822917;1.0000000" values="0;0;1;1;0;0" attributeName="opacity"/>
-      </g>
+      <circle id="height-estimate-view-1" cx="325.996415" cy="245.514045" r="2.25" fill="#0072b2" stroke="#ffffff" stroke-width="0.9" opacity="0"><animate dur="9.6s" repeatCount="indefinite" keyTimes="0.0000000;0.2240000;0.3050000;0.4500000;0.5210000;1.0000000" values="245.514045;245.514045;233.514045;233.514045;225.514045;225.514045" attributeName="cy" calcMode="spline" keySplines="0.33 0 0.67 1;0.33 0 0.67 1;0.33 0 0.67 1;0.33 0 0.67 1;0.33 0 0.67 1"/><animate dur="9.6s" repeatCount="indefinite" keyTimes="0.0000000;0.0711667;0.0951667;0.5130000;0.5430000;1.0000000" values="0;0;1;1;0;0" attributeName="opacity"/></circle></g>
       <g id="illustrated-feature-link-0-view-1" opacity="0">
-        <path d="M 236.391235 58.099026 L 325.996415 225.514045 " clip-path="url(#p91a826fced)" style="fill: none; stroke: #ffffff; stroke-width: 2.7; stroke-linecap: round" pathLength="1" stroke-dasharray="1 1" stroke-dashoffset="1">
+        <path d="M 236.391235 58.099026 L 325.996415 214.514045" clip-path="url(#p91a826fced)" style="fill: none; stroke: #ffffff; stroke-width: 2.7; stroke-linecap: round" pathLength="1" stroke-dasharray="1 1" stroke-dashoffset="1">
           <animate dur="9.6s" repeatCount="indefinite" keyTimes="0.0000000;0.2076061;0.2617728;1.0000000" values="1;1;0;0" attributeName="stroke-dashoffset"/>
-        </path>
-        <path d="M 236.391235 58.099026 L 325.996415 225.514045 " clip-path="url(#p91a826fced)" style="fill: none; stroke: #0072b2; stroke-width: 0.9; stroke-linecap: round" pathLength="1" stroke-dasharray="1 1" stroke-dashoffset="1">
+        <animate dur="9.6s" repeatCount="indefinite" keyTimes="0.0000000;0.2630000;0.3270000;0.4500000;0.5210000;1.0000000" values="M 236.391235 58.099026 L 325.996415 214.514045;M 236.391235 58.099026 L 325.996415 214.514045;M 236.391235 58.099026 L 325.996415 218.514045;M 236.391235 58.099026 L 325.996415 218.514045;M 236.391235 58.099026 L 325.996415 225.514045;M 236.391235 58.099026 L 325.996415 225.514045" attributeName="d" calcMode="spline" keySplines="0.33 0 0.67 1;0.33 0 0.67 1;0.33 0 0.67 1;0.33 0 0.67 1;0.33 0 0.67 1"/></path>
+        <path d="M 236.391235 58.099026 L 325.996415 214.514045" clip-path="url(#p91a826fced)" style="fill: none; stroke: #0072b2; stroke-width: 0.9; stroke-linecap: round" pathLength="1" stroke-dasharray="1 1" stroke-dashoffset="1">
           <animate dur="9.6s" repeatCount="indefinite" keyTimes="0.0000000;0.2076061;0.2617728;1.0000000" values="1;1;0;0" attributeName="stroke-dashoffset"/>
-        </path>
+        <animate dur="9.6s" repeatCount="indefinite" keyTimes="0.0000000;0.2630000;0.3270000;0.4500000;0.5210000;1.0000000" values="M 236.391235 58.099026 L 325.996415 214.514045;M 236.391235 58.099026 L 325.996415 214.514045;M 236.391235 58.099026 L 325.996415 218.514045;M 236.391235 58.099026 L 325.996415 218.514045;M 236.391235 58.099026 L 325.996415 225.514045;M 236.391235 58.099026 L 325.996415 225.514045" attributeName="d" calcMode="spline" keySplines="0.33 0 0.67 1;0.33 0 0.67 1;0.33 0 0.67 1;0.33 0 0.67 1;0.33 0 0.67 1"/></path>
         <animate dur="9.6s" repeatCount="indefinite" keyTimes="0.0000000;0.2076061;0.2336478;0.9020833;0.9822917;1.0000000" values="0;0;1;1;0;0" attributeName="opacity"/>
-      </g>
+      <circle id="height-estimate-view-2" cx="325.996415" cy="214.514045" r="2.25" fill="#0072b2" stroke="#ffffff" stroke-width="0.9" opacity="0"><animate dur="9.6s" repeatCount="indefinite" keyTimes="0.0000000;0.2630000;0.3270000;0.4500000;0.5210000;1.0000000" values="214.514045;214.514045;218.514045;218.514045;225.514045;225.514045" attributeName="cy" calcMode="spline" keySplines="0.33 0 0.67 1;0.33 0 0.67 1;0.33 0 0.67 1;0.33 0 0.67 1;0.33 0 0.67 1"/><animate dur="9.6s" repeatCount="indefinite" keyTimes="0.0000000;0.2537728;0.2777728;0.5130000;0.5430000;1.0000000" values="0;0;1;1;0;0" attributeName="opacity"/></circle></g>
       <g id="illustrated-feature-link-0-view-2" opacity="0">
-        <path d="M 290.890405 58.009366 L 325.996415 225.514045 " clip-path="url(#p91a826fced)" style="fill: none; stroke: #ffffff; stroke-width: 2.7; stroke-linecap: round" pathLength="1" stroke-dasharray="1 1" stroke-dashoffset="1">
+        <path d="M 290.890405 58.009366 L 325.996415 230.014045" clip-path="url(#p91a826fced)" style="fill: none; stroke: #ffffff; stroke-width: 2.7; stroke-linecap: round" pathLength="1" stroke-dasharray="1 1" stroke-dashoffset="1">
           <animate dur="9.6s" repeatCount="indefinite" keyTimes="0.0000000;0.3890990;0.4432657;1.0000000" values="1;1;0;0" attributeName="stroke-dashoffset"/>
-        </path>
-        <path d="M 290.890405 58.009366 L 325.996415 225.514045 " clip-path="url(#p91a826fced)" style="fill: none; stroke: #0072b2; stroke-width: 0.9; stroke-linecap: round" pathLength="1" stroke-dasharray="1 1" stroke-dashoffset="1">
+        <animate dur="9.6s" repeatCount="indefinite" keyTimes="0.0000000;0.4500000;0.5210000;1.0000000" values="M 290.890405 58.009366 L 325.996415 230.014045;M 290.890405 58.009366 L 325.996415 230.014045;M 290.890405 58.009366 L 325.996415 225.514045;M 290.890405 58.009366 L 325.996415 225.514045" attributeName="d" calcMode="spline" keySplines="0.33 0 0.67 1;0.33 0 0.67 1;0.33 0 0.67 1"/></path>
+        <path d="M 290.890405 58.009366 L 325.996415 230.014045" clip-path="url(#p91a826fced)" style="fill: none; stroke: #0072b2; stroke-width: 0.9; stroke-linecap: round" pathLength="1" stroke-dasharray="1 1" stroke-dashoffset="1">
           <animate dur="9.6s" repeatCount="indefinite" keyTimes="0.0000000;0.3890990;0.4432657;1.0000000" values="1;1;0;0" attributeName="stroke-dashoffset"/>
-        </path>
+        <animate dur="9.6s" repeatCount="indefinite" keyTimes="0.0000000;0.4500000;0.5210000;1.0000000" values="M 290.890405 58.009366 L 325.996415 230.014045;M 290.890405 58.009366 L 325.996415 230.014045;M 290.890405 58.009366 L 325.996415 225.514045;M 290.890405 58.009366 L 325.996415 225.514045" attributeName="d" calcMode="spline" keySplines="0.33 0 0.67 1;0.33 0 0.67 1;0.33 0 0.67 1"/></path>
         <animate dur="9.6s" repeatCount="indefinite" keyTimes="0.0000000;0.3890990;0.4151407;0.9020833;0.9822917;1.0000000" values="0;0;1;1;0;0" attributeName="opacity"/>
-      </g>
+      <circle id="height-estimate-view-3" cx="325.996415" cy="230.014045" r="2.25" fill="#0072b2" stroke="#ffffff" stroke-width="0.9" opacity="0"><animate dur="9.6s" repeatCount="indefinite" keyTimes="0.0000000;0.4500000;0.5210000;1.0000000" values="230.014045;230.014045;225.514045;225.514045" attributeName="cy" calcMode="spline" keySplines="0.33 0 0.67 1;0.33 0 0.67 1;0.33 0 0.67 1"/><animate dur="9.6s" repeatCount="indefinite" keyTimes="0.0000000;0.4352657;0.4592657;0.5130000;0.5430000;1.0000000" values="0;0;1;1;0;0" attributeName="opacity"/></circle></g>
       <g id="flying-drone" transform="translate(0.0000 0.0000)">
         <g id="line2d_2">
           <path d="M 201.84 125.174697 L 191.078762 122.517863 " clip-path="url(#p91a826fced)" style="fill: none; stroke: #a3b6c9; stroke-width: 4.5; stroke-linecap: round"/>
@@ -678,7 +677,7 @@
       <g id="text_2" opacity="0">
         <path d="M 305.051415 240.621056 L 298.402977 248.534493 Q 299.463133 248.764493 299.980633 249.109493 Q 300.498133 249.454493 301.162977 250.442775 Q 301.946415 251.592775 302.772977 251.592775 Q 303.394696 251.592775 303.394696 251.247775 Q 303.394696 251.132775 303.279696 250.902775 Q 303.096415 250.536212 303.096415 250.259493 Q 303.117977 249.961212 303.347977 249.720431 Q 303.577977 249.476056 303.854696 249.476056 Q 304.224852 249.476056 304.440477 249.706056 Q 304.659696 249.936056 304.659696 250.327775 Q 304.659696 251.039337 304.05954 251.556837 Q 303.462977 252.074337 302.521415 252.074337 Q 301.554696 252.074337 299.923133 251.064493 Q 298.359852 250.097775 297.508133 250.097775 Q 296.979852 250.097775 296.473133 250.511056 L 296.264696 250.306212 L 303.394696 241.749493 L 300.268133 241.749493 Q 299.348133 241.749493 298.931258 242.015431 Q 298.517977 242.277775 298.172977 243.129493 L 297.806415 243.036056 L 298.543133 240.369493 L 305.051415 240.369493 L 305.051415 240.621056 z " style="fill: #e69f00; stroke: #ffffff; stroke-width: 3"/>
         <path d="M 305.051415 240.621056 L 298.402977 248.534493 Q 299.463133 248.764493 299.980633 249.109493 Q 300.498133 249.454493 301.162977 250.442775 Q 301.946415 251.592775 302.772977 251.592775 Q 303.394696 251.592775 303.394696 251.247775 Q 303.394696 251.132775 303.279696 250.902775 Q 303.096415 250.536212 303.096415 250.259493 Q 303.117977 249.961212 303.347977 249.720431 Q 303.577977 249.476056 303.854696 249.476056 Q 304.224852 249.476056 304.440477 249.706056 Q 304.659696 249.936056 304.659696 250.327775 Q 304.659696 251.039337 304.05954 251.556837 Q 303.462977 252.074337 302.521415 252.074337 Q 301.554696 252.074337 299.923133 251.064493 Q 298.359852 250.097775 297.508133 250.097775 Q 296.979852 250.097775 296.473133 250.511056 L 296.264696 250.306212 L 303.394696 241.749493 L 300.268133 241.749493 Q 299.348133 241.749493 298.931258 242.015431 Q 298.517977 242.277775 298.172977 243.129493 L 297.806415 243.036056 L 298.543133 240.369493 L 305.051415 240.369493 L 305.051415 240.621056 z " style="fill: #e69f00"/>
-        <animate dur="9.6s" repeatCount="indefinite" keyTimes="0.0000000;0.4432657;0.4745157;0.9020833;0.9822917;1.0000000" values="0;0;1;1;0;0" attributeName="opacity"/>
+        <animate dur="9.6s" repeatCount="indefinite" keyTimes="0.0000000;0.5210000;0.5522500;0.9020833;0.9822917;1.0000000" values="0;0;1;1;0;0" attributeName="opacity"/>
       </g>
       <g id="text_3">
         <text style="font-weight: 700; font-size: 20px; font-family: 'Arial'; text-anchor: middle; fill: #0072b2" x="80.52" y="128.064375" transform="rotate(-0 80.52 128.064375)">OrthoSLAM</text>
