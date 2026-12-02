@@ -1,0 +1,13 @@
+dataset,condition,value_type,success_rate,xy,r_at_5
+UAVScenes,Full system,absolute,100.0,1.08,97.3
+MovingDrone,Full system,absolute,100.0,1.31,97.6
+MultiFly,Full system,absolute,100.0,1.03,97.3
+UAVScenes,Pose only,change,-5.6,+0.60,-17.4
+MovingDrone,Pose only,change,-60.0,+24.53,-86.9
+MultiFly,Pose only,change,-12.5,+3.93,-47.6
+UAVScenes,Landmarks only,change,0.0,+0.09,-1.2
+MovingDrone,Landmarks only,change,0.0,-0.27,-0.6
+MultiFly,Landmarks only,change,0.0,-0.06,-1.0
+UAVScenes,Map at start only,change,-55.6,+19.06,-82.4
+MovingDrone,Map at start only,change,-80.0,+79.75,-96.0
+MultiFly,Map at start only,change,-50.0,+26.19,-93.7

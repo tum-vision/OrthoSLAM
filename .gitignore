@@ -1,0 +1,16 @@
+__pycache__/
+*.py[cod]
+*.so
+*.egg-info/
+.venv/
+build/
+third_party/
+/outputs/*
+!/outputs/README.md
+!/outputs/paper/
+data/*
+!data/README.md
+!data/LICENSES.md
+!data/download_multifly_history.py
+checkpoints/*.pt
+checkpoints/*.pth

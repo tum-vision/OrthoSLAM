@@ -1,0 +1,35 @@
+{
+  "flexglue": {
+    "file": "flexglue.pth",
+    "url": "https://github.com/cvg/FlexGlue/releases/download/v0.1/flexglue.pth",
+    "sha256": "d7371f743b8cdc4adf723c2aa05b181587fe4bc177fced139697975dff790068"
+  },
+  "dinov2": {
+    "file": "dinov2_vitl14_pretrain.pth",
+    "url": "https://dl.fbaipublicfiles.com/dinov2/dinov2_vitl14/dinov2_vitl14_pretrain.pth",
+    "sha256": "d5383ea8f4877b2472eb973e0fd72d557c7da5d3611bd527ceeb1d7162cbf428"
+  },
+  "roma": {
+    "file": "romav2.pt",
+    "url": "https://github.com/Parskatt/RoMaV2/releases/download/weights/romav2.pt",
+    "sha256": "3516ccdbbd8eb89d50dfc0bc4562ccdcc2c60b7908e1819d5aae0cbe1bf979bc"
+  },
+  "droid": {
+    "file": "droid.pth",
+    "sha256": "46476ef64cde45a97504910d6f3de2eef7b398ec1c6e4e668815c29076024526"
+  },
+  "dpvo": {
+    "file": "dpvo.pth",
+    "sha256": "30d02dc2b88a321cf99aad8e4ea1152a44d791b5b65bf95ad036922819c0ff12"
+  },
+  "vggt": {
+    "file": "model.pt",
+    "url": "https://huggingface.co/facebook/VGGT-1B/resolve/main/model.pt",
+    "sha256": "d15bf50a8615c8225ed48b51ea5cac673d82442ec0309036df555a053253afe0"
+  },
+  "roma_orthotrack": {
+    "file": "romav2.0.1.pt",
+    "url": "https://github.com/Parskatt/RoMaV2/releases/download/v2.0.1/romav2.0.1.pt",
+    "sha256": "1557dec0d21b62366465f7ff4d5fdf228cc695d0582e196ad2b80e05230828b7"
+  }
+}

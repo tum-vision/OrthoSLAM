@@ -1,0 +1,11 @@
+cmake_minimum_required(VERSION 3.18)
+project(kume2015_reproduction LANGUAGES CXX)
+set(CMAKE_CXX_STANDARD 17)
+find_package(Python COMPONENTS Interpreter Development REQUIRED)
+execute_process(COMMAND ${Python_EXECUTABLE} -m pybind11 --cmakedir
+                OUTPUT_VARIABLE PYBIND_DIR OUTPUT_STRIP_TRAILING_WHITESPACE)
+find_package(pybind11 CONFIG REQUIRED PATHS ${PYBIND_DIR})
+find_package(Ceres REQUIRED)
+pybind11_add_module(_kume2015 solver.cpp)
+target_link_libraries(_kume2015 PRIVATE Ceres::ceres)
+set_target_properties(_kume2015 PROPERTIES LIBRARY_OUTPUT_DIRECTORY "${CMAKE_CURRENT_SOURCE_DIR}")

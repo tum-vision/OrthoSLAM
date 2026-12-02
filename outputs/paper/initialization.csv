@@ -1,0 +1,7 @@
+dataset,initialization,ir_at_5s_percent,xy_m,r_at_5_percent
+UAVScenes,Prior-assisted,100.0,1.08,97.3
+MovingDrone,Prior-assisted,90.0,1.31,97.6
+MultiFly,Prior-assisted,87.5,1.03,97.3
+UAVScenes,Retrieval,100.0,1.03,93.4
+MovingDrone,Retrieval,70.0,4.56,71.3
+MultiFly,Retrieval,62.5,1.06,90.5

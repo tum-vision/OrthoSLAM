@@ -1,0 +1,25 @@
+[build-system]
+requires = ["setuptools>=64"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "orthoslam"
+version = "0.1.0"
+description = "Online aerial localization and mapping from an orthophoto"
+requires-python = ">=3.10"
+dependencies = [
+    "numpy>=1.24,<3",
+    "scipy>=1.10",
+    "Pillow>=9.1",
+    "opencv-python>=4.5",
+]
+
+[project.optional-dependencies]
+build = ["pybind11>=2.12"]
+mvs = ["pycolmap==4.2.1"]
+retrieval = ["faiss-cpu>=1.8"]
+maps = ["rasterio>=1.3"]
+dji = ["rosbags>=0.10"]
+
+[tool.setuptools.packages.find]
+include = ["orthoslam*", "baselines*", "datasets*"]

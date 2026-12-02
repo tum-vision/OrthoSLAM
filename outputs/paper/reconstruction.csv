@@ -1,0 +1,10 @@
+dataset,method,median_height_error_m,coverage_within_1m_percent
+UAVScenes,OrthoSLAM sparse,2.01,1.4
+MovingDrone,OrthoSLAM sparse,1.88,0.7
+MultiFly,OrthoSLAM sparse,1.95,1.0
+UAVScenes,OrthoSLAM + MVS,1.31,16.0
+MovingDrone,OrthoSLAM + MVS,1.50,5.6
+MultiFly,OrthoSLAM + MVS,2.42,2.7
+UAVScenes,COLMAP + MVS,1.88,17.3
+MovingDrone,COLMAP + MVS,3.83,3.7
+MultiFly,COLMAP + MVS,14.98,17.2
