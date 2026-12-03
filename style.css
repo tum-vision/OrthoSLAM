@@ -190,7 +190,6 @@ figcaption { margin-top: .75rem; color: var(--muted); max-width: 84ch; font-size
 .affiliations a { display: flex; gap: .48rem; align-items: center; min-height: 33px; text-decoration: none }
 .affiliations a:hover { text-decoration: underline }
 .affiliations img { display: block; height: clamp(31px, 3.4vw, 40px); width: auto; color-scheme: only light }
-.affiliations img.fraunhofer { height: clamp(24px, 2.65vw, 31px) }
 .affiliations .institute-mark { display: flex; gap: .48rem; align-items: center; min-height: 33px }
 .affiliations img.mcml { height: clamp(17px, 1.8vw, 22px) }
 .abstract { padding-top: clamp(18px, 3vw, 40px) }
