@@ -25,7 +25,7 @@
   <a href="https://ussaema.github.io/">Oussema Dhaouadi</a><sup>1,2*</sup>,
   <a href="https://dominikmuhle.github.io/">Dominik Muhle</a><sup>1,2*</sup>,
   <a href="https://www.linkedin.com/in/nick-alexander-huebner/">Nick Alexander Hübner</a><sup>1</sup>,<br>
-  <a href="https://markus-42.github.io/">Markus Gross</a><sup>2,3</sup>,
+  <a href="https://markus-42.github.io/">Markus Gross</a><sup>1,2,3</sup>,
   <a href="https://cvg.cit.tum.de/members/cremers">Daniel Cremers</a><sup>1,2</sup>
 </p>
 
