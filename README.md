@@ -25,7 +25,7 @@
   <a href="https://ussaema.github.io/">Oussema Dhaouadi</a><sup>1,2*</sup>,
   <a href="https://dominikmuhle.github.io/">Dominik Muhle</a><sup>1,2*</sup>,
   <a href="https://www.linkedin.com/in/nick-alexander-huebner/">Nick Alexander Hübner</a><sup>1</sup>,<br>
-  <a href="https://markus-42.github.io/">Markus Gross</a><sup>1,2,3</sup>,
+  <a href="https://markus-42.github.io/">Markus Gross</a><sup>1,2</sup>,
   <a href="https://cvg.cit.tum.de/members/cremers">Daniel Cremers</a><sup>1,2</sup>
 </p>
 
@@ -35,10 +35,6 @@
   <sup>1</sup>&nbsp;<a href="https://www.tum.de/en/"><img src="assets/tum.svg" width="54" height="28" alt="Technical University of Munich"></a>
   &nbsp;&nbsp;&nbsp;
   <sup>2</sup>&nbsp;<a href="https://mcml.ai/"><img src="assets/mcml.svg" width="144" alt="Munich Center for Machine Learning"></a>
-  &nbsp;&nbsp;&nbsp;
-  <sup>3</sup>&nbsp;<a href="https://www.ivi.fraunhofer.de/en.html"><picture><source
-    media="(prefers-color-scheme: dark)" srcset="assets/fraunhofer-dark.svg"><img
-    src="assets/fraunhofer.svg" width="168" height="28" alt="Fraunhofer IVI"></picture></a>
 </p>
 
 </div>
