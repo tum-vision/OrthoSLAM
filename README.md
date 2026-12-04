@@ -34,7 +34,7 @@
 <p>
   <sup>1</sup>&nbsp;<a href="https://www.tum.de/en/"><img src="assets/tum.svg" width="54" height="28" alt="Technical University of Munich"></a>
   &nbsp;&nbsp;&nbsp;
-  <sup>2</sup>&nbsp;<a href="https://mcml.ai/"><img src="assets/mcml.svg" width="144" alt="Munich Center for Machine Learning"></a>
+  <sup>2</sup>&nbsp;<a href="https://mcml.ai/#gh-light-mode-only"><img src="assets/mcml.svg" width="144" alt="Munich Center for Machine Learning"></a><a href="https://mcml.ai/#gh-dark-mode-only"><img src="assets/mcml-dark.png" width="144" alt="Munich Center for Machine Learning"></a>
 </p>
 
 </div>
@@ -160,6 +160,20 @@ inputs and flags. Fresh scores can vary across runs and environments.
 | [data/](data/) and [datasets/](datasets/) | Dataset downloads, map licenses, and preparation code |
 | [configs/](configs/) | Flight intervals and study selections |
 | [scripts/](scripts/) | Inference, experiments, and evaluation |
+
+## Citation
+
+```bibtex
+@misc{dhaouadiOrthoslam,
+  title         = {{OrthoSLAM}: Aerial Localization and Mapping without a Surface Model},
+  author        = {Dhaouadi, Oussema and Muhle, Dominik and H{\"u}bner, Nick Alexander and
+                   Gross, Markus and Cremers, Daniel},
+  year          = {2026},
+  eprint        = {2612.04261},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.CV}
+}
+```
 
 ## License
 
