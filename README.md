@@ -15,7 +15,7 @@
 
 <p>
   <a href="https://tum-vision.github.io/OrthoSLAM/"><img src="assets/badges/project.svg" alt="Project Page"></a>
-  <a href="https://arxiv.org/abs/2612.04261v1"><img src="assets/badges/paper.svg" alt="Paper"></a>
+  <a href="https://arxiv.org/abs/2612.04261"><img src="assets/badges/paper.svg" alt="Paper"></a>
   <a href="https://tum-vision.github.io/OrthoSLAM/#video"><img src="assets/badges/video.svg" alt="Video"></a>
   <a href="data/README.md"><img src="assets/badges/datasets.svg" alt="Datasets"></a>
   <a href="LICENSE"><img src="assets/badges/license.svg" alt="BSD 3-Clause software license"></a>
